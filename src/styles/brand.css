@@ -1,0 +1,17 @@
+/* هوية Eleven: أسود وذهبي */
+:root {
+  --bg: #FAF8F5; --surface: #FFFFFF; --text: #17161A; --muted: #6E675C;
+  --line: #E7E1D6; --line-strong: #CFC7B6;
+  --brand: #0B0B0D; --on-brand: #F6F2EA; --accent: #7F6424; --rule: #C9A65B;
+  --danger: #B3261E; --danger-ink: #8F1E18; --danger-bg: #FBEAE8;
+  --ok-ink: #1E6B34; --ok-bg: #E8F3EA; --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E0E10; --surface: #17161A; --text: #F1ECE2; --muted: #B0A99B;
+    --line: #2A2830; --line-strong: #3A3740;
+    --brand: #17161A; --on-brand: #F6F2EA; --accent: #D9B96E; --rule: #C9A65B;
+    --danger: #C93B31; --danger-ink: #F3B1AC; --danger-bg: #2A1513;
+    --ok-ink: #8FD3A4; --ok-bg: #12261A;
+  }
+}

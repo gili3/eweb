@@ -1,0 +1,134 @@
+---
+import DeleteAccountPage from '../layouts/DeleteAccountPage.astro';
+
+const EMAIL = 'support@eleven-sd.com';
+---
+<DeleteAccountPage
+  title="حذف الحساب — ELEVEN"
+  description="كيفية حذف حساب Eleven وبياناته من داخل التطبيق أو عبر البريد الإلكتروني."
+  canonical="delete-account.html"
+  intro="توضّح هذه الصفحة كيفية حذف حساب <strong>Eleven</strong> (التطبيق والموقع eleven-sd.com) وبياناته."
+  inApp="<ol><li>افتح تطبيق Eleven وسجّل الدخول.</li><li>اذهب إلى <strong>الحساب ← حذف الحساب</strong>.</li><li>أدخل كلمة المرور (أو أعد تسجيل الدخول بحساب Google إن كان حسابك مسجّلاً عبر Google) ثم رمز التحقق (OTP) المُرسل إلى بريدك الإلكتروني وأكّد الحذف.</li></ol>"
+  email={`<p>أرسل رسالة من بريدك المسجّل في حسابك إلى <a href="mailto:${EMAIL}">${EMAIL}</a> بعنوان <strong>“طلب حذف حساب Eleven”</strong>. سنتحقق من ملكيتك للحساب عبر رمز تحقق مؤقت، ثم ننفّذ الطلب.</p>`}
+  deleted={[
+    'ملفك الشخصي (الاسم والبريد ورقم الهاتف وبيانات تسجيل الدخول) وحسابك في نظام المصادقة.',
+    'عناوين التوصيل المحفوظة والسلة والمفضلة وإشعاراتك المحفوظة ورمز الإشعارات.',
+  ]}
+  kept="<p>سجلات الطلبات تبقى لدى المتجر لأغراض المحاسبة والالتزامات القانونية ومنع الاحتيال ولا يطّلع عليها إلا فريق الإدارة. وبعد 12 شهراً من إنشاء الطلب المنتهي نمسح منه بياناتك الشخصية (الاسم والهاتف والعنوان والملاحظات) ونحذف صورة إيصال الدفع، وتبقى المنتجات والمبالغ والتواريخ واسم المدينة ومعرّف حساب داخلي. وقد تبقى كذلك مرجعيات تقنية مجهولة المحتوى (آخر 4 أرقام من رقم التحويل، وسجل استخدام الكوبونات). وتُحذف رسائل «اتصل بنا» بعد 12 شهراً، وسجلات الأخطاء التقنية بعد 30 يوماً. لطلب إزالة بياناتك من الطلبات قبل هذه المدة راسلنا على البريد أدناه.</p>"
+  notes={[
+    'يُنفَّذ حذف الحساب فور إدخال رمز التحقق، وهو نهائي ولا يمكن التراجع عنه. أما طلبات الحذف عبر البريد فننفذها فور التحقق من ملكيتك للحساب.',
+  ]}
+>
+  <Fragment slot="web">
+    <p>أدخل بريدك وكلمة المرور، ثم رمز التحقق (OTP) الذي سيصلك على بريدك لتأكيد الحذف. إن كان حسابك مسجّلاً عبر Google بلا كلمة مرور فاحذفه من التطبيق أو عبر البريد (الخيارين 2 و3 أدناه).</p>
+
+    <form id="stepRequest" novalidate>
+      <div class="field">
+        <label for="delEmail">البريد الإلكتروني</label>
+        <input id="delEmail" type="email" autocomplete="email" inputmode="email" dir="ltr" required />
+      </div>
+      <div class="field">
+        <label for="delPass">كلمة المرور</label>
+        <input id="delPass" type="password" autocomplete="current-password" dir="ltr" required />
+      </div>
+      <button class="btn btn-danger btn-block" type="submit" id="btnSend">إرسال رمز التحقق</button>
+    </form>
+
+    <form id="stepConfirm" novalidate hidden>
+      <p class="hint">أرسلنا رمزاً من 6 أرقام إلى <strong id="sentTo" dir="ltr"></strong>. صالح لمدة 10 دقائق.</p>
+      <div class="field">
+        <label for="delOtp">رمز التحقق (OTP)</label>
+        <input id="delOtp" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" maxlength="6" dir="ltr" class="otp" required />
+      </div>
+      <label class="check"><input type="checkbox" id="delAck" /> أفهم أن حذف الحساب نهائي ولا يمكن التراجع عنه.</label>
+      <button class="btn btn-danger btn-block" type="submit" id="btnConfirm">تأكيد حذف الحساب نهائياً</button>
+      <button class="btn-link" type="button" id="btnResend" disabled>إعادة إرسال الرمز</button>
+    </form>
+
+    <div id="stepDone" hidden><p><strong>تم حذف حسابك.</strong> ستصلك رسالة تأكيد على بريدك، وتُمسح بقية البيانات وفق ما هو موضح أدناه.</p></div>
+    <p id="delMsg" class="msg" role="alert" aria-live="polite" hidden></p>
+
+<script is:inline type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { initializeAuth, inMemoryPersistence, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
+
+// نفس قيم VITE_FIREBASE_* المستعملة في موقع المتجر (قيم عامة وليست أسراراً)
+const firebaseConfig = {
+  apiKey: 'AIzaSyB1vNmCapPK0MI4H_Q0ilO7OnOgZa02jx0',
+  authDomain: 'queen-beauty-b811b.firebaseapp.com',
+  projectId: 'queen-beauty-b811b',
+  appId: '1:418964206430:web:8c9451fc56ca7f956bd5cf'
+};
+
+const app = initializeApp(firebaseConfig);
+// جلسة في الذاكرة فقط: لا يبقى المستخدم مسجّل دخول بعد إغلاق الصفحة
+const auth = initializeAuth(app, { persistence: inMemoryPersistence });
+const fns = getFunctions(app, 'europe-west1'); // يجب أن تطابق منطقة دوال المتجر (europe-west1) وإلا يفشل الحذف بـNOT_FOUND
+const requestOtp = httpsCallable(fns, 'requestAccountDeletionOtp');
+const confirmDeletion = httpsCallable(fns, 'confirmAccountDeletion');
+
+const $ = id => document.getElementById(id);
+const fReq = $('stepRequest'), fCon = $('stepConfirm'), msg = $('delMsg');
+let timer = null;
+
+function show(text, ok){ msg.textContent = text; msg.className = 'msg' + (ok ? ' ok' : ''); msg.hidden = !text; }
+function busy(btn, on, label){ btn.disabled = on; if (label) btn.textContent = label; }
+
+function errText(e){
+  const c = (e && e.code) || '';
+  if (c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-email') return 'البريد أو كلمة المرور غير صحيحة.';
+  if (c === 'auth/too-many-requests' || c === 'functions/resource-exhausted') return 'محاولات كثيرة. حاول لاحقاً.';
+  if (c === 'auth/user-disabled') return 'هذا الحساب معطّل. تواصل مع الدعم.';
+  if (c === 'functions/deadline-exceeded') return 'انتهت صلاحية الرمز، أعد إرساله.';
+  if (c === 'functions/invalid-argument') return 'رمز التحقق غير صحيح.';
+  if (c === 'functions/failed-precondition') return 'لم يُطلب رمز بعد، أعد إرسال الرمز.';
+  if (c === 'auth/network-request-failed' || c === 'functions/unavailable') return 'تعذّر الاتصال. تحقق من الإنترنت.';
+  console.error('[delete-account]', c, e && e.message, e);
+  return 'تعذّر إكمال الطلب. حاول مرة أخرى.' + (c ? ' (' + c + ')' : '');
+}
+function cooldown(){
+  const b = $('btnResend'); let n = 60; b.disabled = true; clearInterval(timer);
+  b.textContent = 'إعادة الإرسال بعد 60 ث';
+  timer = setInterval(() => { n--; b.textContent = n > 0 ? 'إعادة الإرسال بعد ' + n + ' ث' : 'إعادة إرسال الرمز'; if (n <= 0){ clearInterval(timer); b.disabled = false; } }, 1000);
+}
+
+fReq.addEventListener('submit', async ev => {
+  ev.preventDefault(); show('');
+  const email = $('delEmail').value.trim(), pass = $('delPass').value;
+  if (!email || !pass){ show('أدخل البريد وكلمة المرور.'); return; }
+  const btn = $('btnSend'); busy(btn, true, 'جارٍ التحقق…');
+  try {
+    await signInWithEmailAndPassword(auth, email, pass); // التحقق من كلمة المرور
+    await requestOtp();                                  // يُرسل OTP إلى بريد الحساب
+    $('sentTo').textContent = email;
+    fReq.hidden = true; fCon.hidden = false; $('delOtp').focus(); cooldown();
+  } catch (e){
+    show(errText(e));
+    try { await signOut(auth); } catch (_) {}
+  } finally { busy(btn, false, 'إرسال رمز التحقق'); }
+});
+
+$('btnResend').addEventListener('click', async () => {
+  show('');
+  try { await requestOtp(); show('تم إرسال رمز جديد.', true); cooldown(); }
+  catch (e){ show(errText(e)); }
+});
+
+fCon.addEventListener('submit', async ev => {
+  ev.preventDefault(); show('');
+  const otp = $('delOtp').value.trim();
+  if (!/^\d{6}$/.test(otp)){ show('أدخل الرمز المكوّن من 6 أرقام.'); return; }
+  if (!$('delAck').checked){ show('يرجى تأكيد فهمك أن الحذف نهائي.'); return; }
+  const btn = $('btnConfirm'); busy(btn, true, 'جارٍ الحذف…');
+  try {
+    await confirmDeletion({ otp });
+    try { await signOut(auth); } catch (_) {}
+    $('delPass').value = ''; fCon.hidden = true; $('stepDone').hidden = false;
+  } catch (e){
+    show(errText(e)); busy(btn, false, 'تأكيد حذف الحساب نهائياً');
+  }
+});
+</script>
+  </Fragment>
+</DeleteAccountPage>

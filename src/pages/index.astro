@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { brand } from '../brand';
+import '../styles/kit.css';
+import '../styles/brand.css';
+import '../styles/home.css';
+
+const categories = [
+  { name: 'العطور', text: 'اكتشف عطوراً تناسب ذوقك ومناسباتك المختلفة.' },
+  { name: 'مستحضرات التجميل', text: 'منتجات تجميل مختارة لتكمل إطلالتك.' },
+  { name: 'الساعات', text: 'تصاميم أنيقة تجمع بين المظهر العصري والكلاسيكي.' },
+];
+const steps = ['تصفح المنتجات', 'اختر ما يناسبك', 'اطلب بسهولة', 'تابع طلبك'];
+const reasons = [
+  { name: 'اختيارات مميزة', text: 'نختار منتجاتنا بعناية لتناسب ذوقك.' },
+  { name: 'تجربة سهلة', text: 'تصفح واطلب من خلال تطبيق واحد.' },
+  { name: 'داخل السودان', text: 'نوفر خدماتنا للعملاء داخل السودان.' },
+];
+---
+<Base
+  title="ELEVEN — عطور • مستحضرات تجميل • ساعات"
+  description="اكتشف مجموعة مختارة من العطور ومستحضرات التجميل والساعات من Eleven، وتسوّق بسهولة من خلال التطبيق."
+  canonical=""
+>
+  <SiteHeader />
+
+  <section class="hero">
+    <div class="container">
+      <h1>كل ما تحبّه، في مكان واحد.</h1>
+      <p class="lede">اكتشف مجموعة مختارة من العطور ومستحضرات التجميل والساعات من Eleven، واستمتع بتجربة تسوق سهلة وسريعة من خلال تطبيقنا.</p>
+      {brand.playUrl && <a class="btn" href={brand.playUrl} target="_blank" rel="noopener">تحميل التطبيق</a>}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wide">
+      <div class="sec-head">
+        <h2>منتجات مختارة بعناية</h2>
+        <p>جودة&nbsp;&nbsp;•&nbsp;&nbsp;أناقة&nbsp;&nbsp;•&nbsp;&nbsp;بساطة</p>
+      </div>
+      <div class="apps apps--3">
+        {categories.map((c) => (
+          <article class="app-card">
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wide">
+      <div class="sec-head"><h2>تسوّق بسهولة</h2><p>حمّل تطبيق Eleven واستمتع بتجربة التسوق الكاملة</p></div>
+      <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
+      {brand.playUrl && <p class="cta"><a class="btn" href={brand.playUrl} target="_blank" rel="noopener">تحميل تطبيق Eleven</a></p>}
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wide">
+      <div class="sec-head"><h2>لماذا Eleven؟</h2></div>
+      <div class="apps apps--3">
+        {reasons.map((r) => (
+          <article class="app-card">
+            <h3>{r.name}</h3>
+            <p>{r.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact">
+    <div class="container">
+      <h2>تواصل معنا</h2>
+      <p>للاستفسارات والدعم</p>
+      <a class="mail" href={`mailto:${brand.email}`}>{brand.email}</a>
+    </div>
+  </section>
+
+  <SiteFooter />
+</Base>

@@ -1,0 +1,28 @@
+:root {
+  --ink: #0B0B0D;
+  --ink-soft: #17161A;
+  --gold: #C9A65B;
+  --gold-dim: rgba(201,166,91,0.45);
+  --cream: #F6F2EA;
+  --cream-dim: #B9B2A6;
+  --paper: #FAF8F5;
+  --text: #17161A;
+  --muted: #6E675C;
+  --line: #E7E1D6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  color: var(--text);
+  background: var(--paper);
+}
+a { color: inherit; }
+.wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  letter-spacing: 6px;
+  direction: ltr;
+  display: inline-block;
+}
