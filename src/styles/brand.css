@@ -15,3 +15,19 @@
     --ok-ink: #8FD3A4; --ok-bg: #12261A;
   }
 }
+
+/* ── الترويسة والتذييل (مشتركة مع الصفحات القانونية) ── */
+.wordmark-lockup { display: inline-flex; align-items: center; gap: 10px; }
+.wordmark-lockup img { border-radius: 9px; display: block; }
+.wordmark--latin { font-family: 'Cairo', sans-serif; font-weight: 900; letter-spacing: 5px; font-size: .8em; }
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(11,11,13,.92); backdrop-filter: blur(10px); }
+.site-header .bar { flex-wrap: nowrap; gap: 20px; }
+.site-header .site-nav { margin-inline-start: auto; gap: 0 26px; font-size: 14.5px; }
+.nav-cta { background: var(--rule); color: #0B0B0D; font-weight: 800; font-size: 14px; text-decoration: none; padding: 7px 18px; border-radius: 999px; white-space: nowrap; }
+.nav-cta:hover { filter: brightness(1.08); }
+@media (max-width: 760px) { .site-header .site-nav { display: none; } .nav-cta { margin-inline-start: auto; } }
+.site-footer { padding: 44px 0 28px; }
+.foot-sub { opacity: .6 !important; direction: ltr; }
+.foot-links a { margin: 0 12px; }
+.foot-links--dim { opacity: .55 !important; font-size: 12.5px !important; }
+:focus-visible { outline: 2px solid var(--rule); outline-offset: 3px; }

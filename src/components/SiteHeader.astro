@@ -1,16 +1,20 @@
 ---
 import Wordmark from './Wordmark.astro';
-import { legalLinks } from '../nav';
+import { brand } from '../brand';
 interface Props { current?: string }
-const { current } = Astro.props;
+const links = [
+  { href: '/#categories', label: 'الأقسام' },
+  { href: '/#how', label: 'كيف تطلب' },
+  { href: '/#faq', label: 'الأسئلة الشائعة' },
+  { href: '/#contact', label: 'تواصل معنا' },
+];
 ---
 <header class="site-header">
   <div class="bar">
-    <a class="brand-link" href="/" aria-label="الصفحة الرئيسية"><Wordmark /></a>
+    <a class="brand-link" href="/" aria-label="Eleven Store Sudan — الصفحة الرئيسية"><Wordmark /></a>
     <nav class="site-nav" aria-label="روابط الموقع">
-      {legalLinks.map((l) => (
-        <a href={`/${l.href}`} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>
-      ))}
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
+    {brand.playUrl && <a class="nav-cta" href={brand.playUrl} target="_blank" rel="noopener">حمّل التطبيق</a>}
   </div>
 </header>

@@ -5,14 +5,15 @@ import { legalLinks } from '../nav';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="container">
-    <Wordmark />
+  <div class="container foot-wrap">
+    <a class="brand-link" href="/" aria-label="الصفحة الرئيسية"><Wordmark /></a>
+    <p class="foot-sub">Eleven Store Sudan — اليفين ستور</p>
     <p class="foot-links">
       <a href="/">الرئيسية</a>
-      {legalLinks.map((l) => (<><span aria-hidden="true">·</span><a href={`/${l.href}`}>{l.label}</a></>))}
+      {legalLinks.map((l) => (<a href={`/${l.href}`}>{l.label}</a>))}
     </p>
-    <p class="foot-links">
-      <a href="/manage-privacy-policy.html">خصوصية تطبيق الإدارة</a><span aria-hidden="true">·</span><a href="/manage-terms.html">شروط تطبيق الإدارة</a>
+    <p class="foot-links foot-links--dim">
+      <a href="/manage-privacy-policy.html">خصوصية تطبيق الإدارة</a><a href="/manage-terms.html">شروط تطبيق الإدارة</a>
     </p>
     <p class="foot-mail">للتواصل: <a href={`mailto:${brand.email}`}>{brand.email}</a></p>
     <p class="foot-copy">© {year} {brand.name}. جميع الحقوق محفوظة.</p>

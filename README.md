@@ -5,7 +5,7 @@
 
 ```
 eleven-website/
-├─ public/              favicon وملفات تُنسخ كما هي
+├─ public/              الأيقونات (من شعار 11) • manifest • robots • sitemap
 └─ src/
    ├─ brand.ts          ← خاص بكل موقع: الاسم، الشعار، البريد، الخطوط، رابط التطبيق
    ├─ nav.ts            روابط الصفحات القانونية (مشتركة)

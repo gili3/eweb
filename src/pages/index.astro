@@ -7,123 +7,197 @@ import '../styles/kit.css';
 import '../styles/brand.css';
 import '../styles/home.css';
 
+const ic: Record<string, string> = {
+  perfume: '<path d="M9 3h6v3H9z"/><path d="M8 9h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M12 6v3"/><path d="M10 15h4"/>',
+  makeup: '<path d="M8 21v-7h8v7z"/><path d="M9.5 14V9.5h5V14"/><path d="M9.5 9.5 12 4l2.5 5.5"/>',
+  skin: '<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/>',
+  hair: '<path d="M4 8c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/><path d="M4 13c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/><path d="M4 18c2-2 4-2 6 0s4 2 6 0 3-2 4-1"/>',
+  body: '<path d="M10 3h4v2h-4z"/><path d="M12 5v2"/><path d="M8 7h8v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M8 12h8"/>',
+  star: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  pin: '<path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  bag: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  truck: '<path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+};
 const categories = [
-  { name: 'العطور', text: 'اكتشف عطوراً تناسب ذوقك ومناسباتك المختلفة.' },
-  { name: 'مستحضرات التجميل', text: 'منتجات تجميل مختارة لتكمل إطلالتك.' },
-  { name: 'العناية بالبشرة', text: 'منتجات تساعدك على الاهتمام ببشرتك ضمن روتينك اليومي.' },
-  { name: 'العناية بالشعر', text: 'اختيارات للعناية بالشعر والمحافظة على مظهره.' },
-  { name: 'العناية بالجسم', text: 'منتجات للعناية بالجسم وإكمال روتينك اليومي.' },
+  { icon: 'perfume', name: 'العطور', text: 'عطور تناسب ذوقك ومناسباتك، من الاستخدام اليومي إلى السهرات.', big: true },
+  { icon: 'makeup', name: 'مستحضرات التجميل', text: 'منتجات تجميل مختارة تكمّل إطلالتك.' },
+  { icon: 'skin', name: 'العناية بالبشرة', text: 'منتجات تساعدك على الاهتمام ببشرتك ضمن روتينك اليومي.' },
+  { icon: 'hair', name: 'العناية بالشعر', text: 'اختيارات للعناية بالشعر والمحافظة على مظهره.' },
+  { icon: 'body', name: 'العناية بالجسم', text: 'منتجات للعناية بالجسم تكمل روتينك اليومي.' },
 ];
-const steps = ['تصفح المنتجات', 'اختر ما يناسبك', 'اطلب بسهولة', 'تابع طلبك'];
+const steps = [
+  { icon: 'search', name: 'تصفّح المنتجات', text: 'استعرض الأقسام داخل التطبيق.' },
+  { icon: 'check', name: 'اختر ما يناسبك', text: 'قارن واختر ما يعجبك.' },
+  { icon: 'bag', name: 'اطلب بسهولة', text: 'أكمل طلبك في خطوات قليلة.' },
+  { icon: 'truck', name: 'تابع طلبك', text: 'تابع حالة الطلب من التطبيق.' },
+];
 const reasons = [
-  { name: 'اختيارات مميزة', text: 'نختار منتجاتنا بعناية لتناسب ذوقك واحتياجاتك.' },
-  { name: 'تجربة سهلة', text: 'تصفح المنتجات واطلب بسهولة من خلال تطبيق Eleven.' },
-  { name: 'داخل السودان', text: 'علامة تجارية سودانية تقدم تجربة تسوق عبر تطبيقها.' },
+  { icon: 'star', name: 'اختيارات مميزة', text: 'نختار منتجاتنا بعناية لتناسب ذوقك واحتياجاتك.' },
+  { icon: 'phone', name: 'تجربة سهلة', text: 'تصفّح المنتجات واطلب بسهولة من خلال تطبيق Eleven.' },
+  { icon: 'pin', name: 'علامة سودانية', text: 'Eleven Store Sudan: تجربة تسوق عبر تطبيق سوداني الهوية.' },
+];
+const faqs = [
+  { q: 'ما هو Eleven Store Sudan؟', a: 'Eleven Store (ويُكتب أيضاً اليفين ستور أو إيلفن ستور أو اليفن) علامة تجارية سودانية تقدم العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم عبر تطبيقها الرسمي.' },
+  { q: 'ماذا أجد في متجر Eleven؟', a: 'خمسة أقسام: العطور، ومستحضرات التجميل، والعناية بالبشرة، والعناية بالشعر، والعناية بالجسم.' },
+  { q: 'كيف أتسوق من Eleven؟', a: 'حمّل تطبيق Eleven من Google Play، ثم تصفّح المنتجات واختر ما يناسبك واطلب وتابع طلبك من التطبيق نفسه.' },
+  { q: 'كيف أتواصل مع دعم Eleven؟', a: `راسلنا على ${brand.email} وسنرد على استفسارك.` },
+  { q: 'كيف أحذف حسابي؟', a: 'يمكنك حذف حسابك من صفحة حذف الحساب في هذا الموقع أو من داخل التطبيق.', link: '/delete-account.html' },
 ];
 
-const organizationId = 'https://eleven-sd.com/#organization';
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': organizationId,
-  name: brand.name,
-  alternateName: brand.wordmark,
-  url: 'https://eleven-sd.com/',
-  email: brand.email,
-  description: 'Eleven Store علامة تجارية سودانية تقدم العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم.',
-  areaServed: { '@type': 'Country', name: 'Sudan' },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    contactType: 'customer support',
-    email: brand.email,
-    availableLanguage: ['Arabic', 'English'],
+const site = 'https://eleven-sd.com';
+const orgId = `${site}/#organization`;
+const schemas = [
+  {
+    '@context': 'https://schema.org', '@type': 'Organization', '@id': orgId,
+    name: brand.name, alternateName: brand.altNames, url: `${site}/`,
+    logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 512, height: 512 },
+    image: `${site}/og-image.png`, email: brand.email,
+    description: 'Eleven Store Sudan علامة تجارية سودانية تقدم العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم.',
+    areaServed: { '@type': 'Country', name: 'Sudan' },
+    sameAs: [brand.playUrl],
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: brand.email, availableLanguage: ['Arabic', 'English'] },
   },
-};
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': 'https://eleven-sd.com/#website',
-  name: brand.name,
-  alternateName: brand.wordmark,
-  url: 'https://eleven-sd.com/',
-  inLanguage: 'ar',
-  publisher: { '@id': organizationId },
-};
-const applicationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'MobileApplication',
-  name: 'Eleven',
-  alternateName: 'Eleven Store',
-  operatingSystem: 'Android',
-  applicationCategory: 'ShoppingApplication',
-  url: brand.playUrl,
-  downloadUrl: brand.playUrl,
-  inLanguage: 'ar',
-  publisher: { '@id': organizationId },
-};
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site}/#website`,
+    name: brand.name, alternateName: brand.altNames, url: `${site}/`, inLanguage: 'ar', publisher: { '@id': orgId },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'MobileApplication',
+    name: 'Eleven', alternateName: ['Eleven Store', 'اليفين ستور'], operatingSystem: 'Android',
+    applicationCategory: 'ShoppingApplication', url: brand.playUrl, downloadUrl: brand.playUrl,
+    image: `${site}/logo.png`, inLanguage: 'ar', publisher: { '@id': orgId },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
 ---
 <Base
-  title="Eleven Store Sudan | إيلفن ستور"
-  description="Eleven Store Sudan – إيلفن ستور، علامة تجارية سودانية للعطور ومستحضرات التجميل والعناية بالبشرة والشعر والجسم. اكتشف منتجاتنا عبر تطبيق Eleven الرسمي."
+  title="Eleven Store Sudan | اليفين ستور — عطور ومستحضرات تجميل وعناية في السودان"
+  description="Eleven Store Sudan (اليفين ستور / إيلفن ستور / اليفن): علامة سودانية للعطور ومستحضرات التجميل والعناية بالبشرة والشعر والجسم. تسوّق واطلب عبر تطبيق Eleven الرسمي."
+  keywords="Eleven, Eleven Store, Eleven Sudan, Eleven Store Sudan, اليفين ستور, اليفن, إيلفن ستور, تسوق, عطور, مستحضرات تجميل, العناية بالبشرة, السودان"
   canonical=""
-  structuredData={[organizationSchema, websiteSchema, applicationSchema]}
+  structuredData={schemas}
 >
   <SiteHeader />
-
-  <section class="hero">
-    <div class="container">
-      <h1>Eleven Store Sudan — إيلفن ستور</h1>
-      <p class="lede">اكتشف العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم من Eleven Store، واستمتع بتجربة تسوق سهلة من خلال تطبيقنا الرسمي.</p>
-      {brand.playUrl && <a class="btn" href={brand.playUrl} target="_blank" rel="noopener">تحميل التطبيق</a>}
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wide">
-      <div class="sec-head">
-        <h2>منتجات مختارة بعناية</h2>
-        <p>جودة&nbsp;&nbsp;•&nbsp;&nbsp;أناقة&nbsp;&nbsp;•&nbsp;&nbsp;بساطة</p>
+  <main>
+    <section class="hero">
+      <svg class="hero-glyph" viewBox="290 195 630 815" aria-hidden="true" focusable="false">
+        <polygon class="g-out" points="303,453 568,335 568,994 417,994 417,527 303,573" />
+        <polygon class="g-fill" points="632,319 903,209 903,994 748,994 748,402 632,445" />
+      </svg>
+      <div class="wide hero-in">
+        <h1>
+          <span class="h-en" lang="en" dir="ltr">Eleven Store Sudan</span>
+          <span class="h-ar">اليفين ستور — عطور وعناية وجمال</span>
+        </h1>
+        <p class="lede">علامة سودانية للعطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم. تصفّح واطلب بسهولة من تطبيق Eleven الرسمي.</p>
+        <div class="hero-cta">
+          {brand.playUrl && <a class="btn btn-gold" href={brand.playUrl} target="_blank" rel="noopener">حمّل التطبيق من Google Play</a>}
+          <a class="btn btn-line" href="#categories">تصفّح الأقسام</a>
+        </div>
+        <ul class="chips" aria-label="أقسام المتجر">
+          {categories.map((c) => (
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic[c.icon]} />{c.name}</li>
+          ))}
+        </ul>
       </div>
-      <div class="apps apps--3">
-        {categories.map((c) => (
-          <article class="app-card">
-            <h3>{c.name}</h3>
-            <p>{c.text}</p>
-          </article>
-        ))}
+    </section>
+
+    <section class="sec" id="categories">
+      <div class="wide">
+        <div class="sec-head">
+          <h2>تسوّق حسب القسم</h2>
+          <p>منتجات مختارة بعناية: جودة وأناقة وبساطة</p>
+        </div>
+        <div class="cats">
+          {categories.map((c) => (
+            <article class={`cat${c.big ? ' cat--big' : ''}`}>
+              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic[c.icon]} /></span>
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec" style="padding-top:0">
-    <div class="wide">
-      <div class="sec-head"><h2>تسوّق بسهولة</h2><p>حمّل تطبيق Eleven واستمتع بتجربة التسوق الكاملة</p></div>
-      <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
-      {brand.playUrl && <p class="cta"><a class="btn" href={brand.playUrl} target="_blank" rel="noopener">تحميل تطبيق Eleven</a></p>}
-    </div>
-  </section>
-
-  <section class="sec" style="padding-top:0">
-    <div class="wide">
-      <div class="sec-head"><h2>لماذا Eleven؟</h2></div>
-      <div class="apps apps--3">
-        {reasons.map((r) => (
-          <article class="app-card">
-            <h3>{r.name}</h3>
-            <p>{r.text}</p>
-          </article>
-        ))}
+    <section class="sec sec--tint" id="how">
+      <div class="wide">
+        <div class="sec-head">
+          <h2>تسوّق بسهولة في أربع خطوات</h2>
+          <p>حمّل تطبيق Eleven واستمتع بتجربة التسوق الكاملة</p>
+        </div>
+        <ol class="steps">
+          {steps.map((s) => (
+            <li>
+              <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic[s.icon]} /></span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec contact">
-    <div class="container">
-      <h2>تواصل معنا</h2>
-      <p>للاستفسارات والدعم</p>
-      <a class="mail" href={`mailto:${brand.email}`}>{brand.email}</a>
-    </div>
-  </section>
+    <section class="sec">
+      <div class="wide">
+        <div class="sec-head"><h2>لماذا Eleven؟</h2></div>
+        <div class="why">
+          {reasons.map((r) => (
+            <article>
+              <span class="ico ico--gold"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic[r.icon]} /></span>
+              <h3>{r.name}</h3>
+              <p>{r.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
 
+    {brand.playUrl && (
+      <section class="band">
+        <div class="wide band-in">
+          <img src="/logo.png" width="96" height="96" alt="تطبيق Eleven Store" loading="lazy" decoding="async" />
+          <div>
+            <h2>تطبيق Eleven على Android</h2>
+            <p>كل الأقسام والطلبات في مكان واحد. حمّله الآن من Google Play.</p>
+          </div>
+          <a class="btn btn-gold" href={brand.playUrl} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>
+            Google Play
+          </a>
+        </div>
+      </section>
+    )}
+
+    <section class="sec" id="faq">
+      <div class="wide wide--narrow">
+        <div class="sec-head"><h2>أسئلة شائعة عن Eleven Store</h2></div>
+        <div class="faq">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}{f.link && <> <a href={f.link}>صفحة حذف الحساب</a></>}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact">
+      <div class="container">
+        <span class="ico ico--gold"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ic.mail} /></span>
+        <h2>تواصل معنا</h2>
+        <p>للاستفسارات والدعم</p>
+        <a class="mail" href={`mailto:${brand.email}`}>{brand.email}</a>
+      </div>
+    </section>
+  </main>
   <SiteFooter />
 </Base>
