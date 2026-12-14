@@ -1,10 +1,10 @@
 // هوية Eleven — الملف الوحيد (مع brand.css) الذي يختلف بين الموقعين
 export const brand = {
   id: 'eleven',
-  name: 'Eleven',
+  name: 'Eleven Store',
   wordmark: 'ELEVEN',
   wordmarkStyle: 'latin' as 'latin' | 'arabic',
-  tagline: 'عطور • مستحضرات تجميل • ساعات',
+  tagline: 'العطور • مستحضرات التجميل • العناية بالبشرة • العناية بالشعر • العناية بالجسم',
   email: 'support@eleven-sd.com',
   themeColor: '#0B0B0D',
   fontsHref:

@@ -7,8 +7,9 @@ interface Props {
   /** المسار بالنسبة لجذر الموقع، مثل "terms.html" (فارغ للرئيسية). */
   canonical?: string;
   noindex?: boolean;
+  structuredData?: Record<string, unknown>[];
 }
-const { title, description, canonical, noindex = false } = Astro.props;
+const { title, description, canonical, noindex = false, structuredData = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const origin = Astro.site?.origin ?? '';
 const canonicalUrl = canonical === undefined || noindex ? null : `${origin}${base}/${canonical}`;
@@ -32,7 +33,15 @@ const canonicalUrl = canonical === undefined || noindex ? null : `${origin}${bas
       <meta property="og:site_name" content={brand.name} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+      <meta property="og:locale" content="ar_SD" />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
     </>
+  )}
+  {structuredData.length > 0 && (
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   )}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

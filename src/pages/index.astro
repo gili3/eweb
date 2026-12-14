@@ -10,26 +10,70 @@ import '../styles/home.css';
 const categories = [
   { name: 'العطور', text: 'اكتشف عطوراً تناسب ذوقك ومناسباتك المختلفة.' },
   { name: 'مستحضرات التجميل', text: 'منتجات تجميل مختارة لتكمل إطلالتك.' },
-  { name: 'الساعات', text: 'تصاميم أنيقة تجمع بين المظهر العصري والكلاسيكي.' },
+  { name: 'العناية بالبشرة', text: 'منتجات تساعدك على الاهتمام ببشرتك ضمن روتينك اليومي.' },
+  { name: 'العناية بالشعر', text: 'اختيارات للعناية بالشعر والمحافظة على مظهره.' },
+  { name: 'العناية بالجسم', text: 'منتجات للعناية بالجسم وإكمال روتينك اليومي.' },
 ];
 const steps = ['تصفح المنتجات', 'اختر ما يناسبك', 'اطلب بسهولة', 'تابع طلبك'];
 const reasons = [
-  { name: 'اختيارات مميزة', text: 'نختار منتجاتنا بعناية لتناسب ذوقك.' },
-  { name: 'تجربة سهلة', text: 'تصفح واطلب من خلال تطبيق واحد.' },
-  { name: 'داخل السودان', text: 'نوفر خدماتنا للعملاء داخل السودان.' },
+  { name: 'اختيارات مميزة', text: 'نختار منتجاتنا بعناية لتناسب ذوقك واحتياجاتك.' },
+  { name: 'تجربة سهلة', text: 'تصفح المنتجات واطلب بسهولة من خلال تطبيق Eleven.' },
+  { name: 'داخل السودان', text: 'علامة تجارية سودانية تقدم تجربة تسوق عبر تطبيقها.' },
 ];
+
+const organizationId = 'https://eleven-sd.com/#organization';
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': organizationId,
+  name: brand.name,
+  alternateName: brand.wordmark,
+  url: 'https://eleven-sd.com/',
+  email: brand.email,
+  description: 'Eleven Store علامة تجارية سودانية تقدم العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم.',
+  areaServed: { '@type': 'Country', name: 'Sudan' },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    email: brand.email,
+    availableLanguage: ['Arabic', 'English'],
+  },
+};
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://eleven-sd.com/#website',
+  name: brand.name,
+  alternateName: brand.wordmark,
+  url: 'https://eleven-sd.com/',
+  inLanguage: 'ar',
+  publisher: { '@id': organizationId },
+};
+const applicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Eleven',
+  alternateName: 'Eleven Store',
+  operatingSystem: 'Android',
+  applicationCategory: 'ShoppingApplication',
+  url: brand.playUrl,
+  downloadUrl: brand.playUrl,
+  inLanguage: 'ar',
+  publisher: { '@id': organizationId },
+};
 ---
 <Base
-  title="ELEVEN — عطور • مستحضرات تجميل • ساعات"
-  description="اكتشف مجموعة مختارة من العطور ومستحضرات التجميل والساعات من Eleven، وتسوّق بسهولة من خلال التطبيق."
+  title="Eleven Store Sudan | إيلفن ستور"
+  description="Eleven Store Sudan – إيلفن ستور، علامة تجارية سودانية للعطور ومستحضرات التجميل والعناية بالبشرة والشعر والجسم. اكتشف منتجاتنا عبر تطبيق Eleven الرسمي."
   canonical=""
+  structuredData={[organizationSchema, websiteSchema, applicationSchema]}
 >
   <SiteHeader />
 
   <section class="hero">
     <div class="container">
-      <h1>كل ما تحبّه، في مكان واحد.</h1>
-      <p class="lede">اكتشف مجموعة مختارة من العطور ومستحضرات التجميل والساعات من Eleven، واستمتع بتجربة تسوق سهلة وسريعة من خلال تطبيقنا.</p>
+      <h1>Eleven Store Sudan — إيلفن ستور</h1>
+      <p class="lede">اكتشف العطور ومستحضرات التجميل ومنتجات العناية بالبشرة والشعر والجسم من Eleven Store، واستمتع بتجربة تسوق سهلة من خلال تطبيقنا الرسمي.</p>
       {brand.playUrl && <a class="btn" href={brand.playUrl} target="_blank" rel="noopener">تحميل التطبيق</a>}
     </div>
   </section>
